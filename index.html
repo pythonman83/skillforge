@@ -1,0 +1,2816 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+    <!-- Meta Description (ESSENTIEL pour SEO) -->
+    <meta name="description" content="SkillForge - Plateforme d'e-learning interactive pour apprendre le développement web. Cours HTML, CSS, JavaScript avec quiz et exercices pratiques.">
+    <!-- Meta Keywords -->
+    <meta name="keywords" content="e-learning, formation développement web, cours en ligne, HTML, CSS, JavaScript, quiz interactif">
+    <!-- Meta Author -->
+    <meta name="author" content="SkillForge">
+    <!-- Meta Robots -->
+    <meta name="robots" content="index, follow">
+    <!-- Theme Color (pour navigateurs mobiles) -->
+    <meta name="theme-color" content="#3b82f6">
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://www.votredomaine.com/">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.votredomaine.com/">
+<meta property="og:title" content="SkillForge • Plateforme E-Learning">
+<meta property="og:description" content="Plateforme d'e-learning interactive pour apprendre le développement web avec cours et quiz.">
+<meta property="og:image" content="https://www.votredomaine.com/og-image.jpg">
+<meta property="og:locale" content="fr_FR">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://www.votredomaine.com/">
+<meta name="twitter:title" content="SkillForge • Plateforme E-Learning">
+<meta name="twitter:description" content="Plateforme d'e-learning interactive pour apprendre le développement web avec cours et quiz.">
+<meta name="twitter:image" content="https://www.votredomaine.com/twitter-image.jpg">
+
+<!-- Favicon -->
+<link rel="shortcut icon" href="jc-lugo-vector.svg" type="image/x-icon">
+    <title>SkillForge • Plateforme E-Learning</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <style>
+        /* ========================================
+           VARIABLES CSS - THÈME E-LEARNING
+           ======================================== */
+        :root {
+            /* Couleurs principales */
+            --primary-50: #eff6ff;
+            --primary-100: #dbeafe;
+            --primary-200: #bfdbfe;
+            --primary-300: #93c5fd;
+            --primary-400: #60a5fa;
+            --primary-500: #3b82f6;
+            --primary-600: #2563eb;
+            --primary-700: #1d4ed8;
+            --primary-800: #1e40af;
+            --primary-900: #1e3a8a;
+            
+            /* Couleurs de succès */
+            --success-50: #ecfdf5;
+            --success-100: #d1fae5;
+            --success-500: #10b981;
+            --success-600: #059669;
+            
+            /* Couleurs d'alerte */
+            --warning-500: #f59e0b;
+            --danger-500: #ef4444;
+            
+            /* Mode clair */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-sidebar: #ffffff;
+            --bg-input: #f1f5f9;
+            --bg-hover: #f1f5f9;
+            --bg-active: #eff6ff;
+            
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-inverse: #ffffff;
+            
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            
+            /* Ombres */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+            
+            /* Polices */
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            
+            /* Transitions */
+            --transition-fast: 150ms ease;
+            --transition-base: 200ms ease;
+            --transition-slow: 300ms ease;
+            
+            /* Dimensions */
+            --sidebar-width: 280px;
+            --header-height: 70px;
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        /* Mode sombre */
+        [data-theme="dark"] {
+            --bg-body: #0f172a;
+            --bg-card: #1e293b;
+            --bg-sidebar: #1e293b;
+            --bg-input: #334155;
+            --bg-hover: #334155;
+            --bg-active: #1e3a5f;
+            
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            
+            --border-light: #334155;
+            --border-medium: #475569;
+        }
+
+        /* ========================================
+           RESET & BASE
+           ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-medium);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-500);
+        }
+
+        /* ========================================
+           LAYOUT PRINCIPAL
+           ======================================== */
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ========================================
+           SIDEBAR
+           ======================================== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-light);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            transition: transform var(--transition-slow);
+        }
+
+        .sidebar-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-700) 100%);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-badge {
+            font-size: 0.6rem;
+            font-weight: 600;
+            color: var(--primary-600);
+            background: var(--primary-100);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            margin-left: 0.5rem;
+        }
+
+        [data-theme="dark"] .logo-badge {
+            background: var(--primary-900);
+            color: var(--primary-300);
+        }
+
+        /* Navigation */
+        .sidebar-nav {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+        }
+
+        .nav-section {
+            margin-bottom: 1.5rem;
+        }
+
+        .nav-section-title {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .nav-list {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            background: var(--bg-active);
+            color: var(--primary-600);
+        }
+
+        .nav-link i {
+            font-size: 1.1rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--primary-500);
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.5rem;
+            border-radius: 10px;
+        }
+
+        /* Progression globale sidebar */
+        .sidebar-progress {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .progress-value {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary-600);
+        }
+
+        .progress-bar-container {
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-500), var(--success-500));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        /* User info sidebar */
+        .sidebar-user {
+            padding: 1rem 1.5rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .user-card {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: var(--bg-hover);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .user-card:hover {
+            background: var(--bg-active);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-400), var(--primary-600));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .user-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .user-name {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .user-level {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        .user-level i {
+            color: var(--warning-500);
+        }
+
+        /* ========================================
+           MAIN CONTENT
+           ======================================== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .main-header {
+            height: var(--header-height);
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.25rem;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--bg-hover);
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: var(--bg-input);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 0.5rem 1rem;
+            min-width: 300px;
+            transition: all var(--transition-fast);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--primary-500);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-box i {
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: none;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            cursor: pointer;
+            border-radius: var(--radius-md);
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .header-btn:hover {
+            background: var(--bg-hover);
+            color: var(--primary-600);
+        }
+
+        .header-btn .badge {
+            position: absolute;
+            top: 6px;
+            right: 6px;
+            width: 8px;
+            height: 8px;
+            background: var(--danger-500);
+            border-radius: 50%;
+        }
+
+        /* Main body */
+        .main-body {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        /* ========================================
+           DASHBOARD VIEW
+           ======================================== */
+        .dashboard-header {
+            margin-bottom: 2rem;
+        }
+
+        .welcome-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .dashboard-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        /* Stats cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: all var(--transition-fast);
+        }
+
+        .stat-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .stat-icon.blue {
+            background: var(--primary-100);
+            color: var(--primary-600);
+        }
+
+        .stat-icon.green {
+            background: var(--success-100);
+            color: var(--success-600);
+        }
+
+        .stat-icon.orange {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .stat-icon.purple {
+            background: #f3e8ff;
+            color: #9333ea;
+        }
+
+        [data-theme="dark"] .stat-icon.blue { background: rgba(59, 130, 246, 0.2); }
+        [data-theme="dark"] .stat-icon.green { background: rgba(16, 185, 129, 0.2); }
+        [data-theme="dark"] .stat-icon.orange { background: rgba(245, 158, 11, 0.2); }
+        [data-theme="dark"] .stat-icon.purple { background: rgba(147, 51, 234, 0.2); }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stat-trend.up {
+            color: var(--success-500);
+        }
+
+        .stat-trend.down {
+            color: var(--danger-500);
+        }
+
+        .stat-value {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Section titles */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .section-link {
+            font-size: 0.85rem;
+            color: var(--primary-600);
+            text-decoration: none;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            cursor: pointer;
+        }
+
+        .section-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Course cards */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all var(--transition-fast);
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .course-thumbnail {
+            height: 160px;
+            background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-thumbnail-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+
+        .course-category {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(255,255,255,0.95);
+            color: var(--primary-700);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .course-duration {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.3rem 0.6rem;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        .course-body {
+            padding: 1.25rem;
+        }
+
+        .course-title {
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .course-instructor {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .instructor-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary-200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.65rem;
+            font-weight: 600;
+            color: var(--primary-700);
+        }
+
+        .course-progress {
+            margin-bottom: 1rem;
+        }
+
+        .course-progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-progress-label {
+            color: var(--text-muted);
+        }
+
+        .course-progress-value {
+            font-weight: 600;
+            color: var(--primary-600);
+        }
+
+        .course-progress-bar {
+            height: 6px;
+            background: var(--bg-input);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .course-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-500), var(--success-500));
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .course-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .course-stats {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .course-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .course-stat i {
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--primary-600);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-700);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-medium);
+            color: var(--text-secondary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary-500);
+            color: var(--primary-600);
+            background: var(--primary-50);
+        }
+
+        .btn-sm {
+            padding: 0.4rem 0.75rem;
+            font-size: 0.8rem;
+        }
+
+        .btn-lg {
+            padding: 0.75rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        /* ========================================
+           COURSE DETAIL VIEW
+           ======================================== */
+        .view-container {
+            display: none;
+        }
+
+        .view-container.active {
+            display: block;
+        }
+
+        .course-detail-header {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .course-detail-info {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            padding: 0;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-600);
+        }
+
+        .course-detail-category {
+            display: inline-block;
+            background: var(--primary-100);
+            color: var(--primary-700);
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.3rem 0.75rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        [data-theme="dark"] .course-detail-category {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--primary-300);
+        }
+
+        .course-detail-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .course-detail-desc {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .meta-item i {
+            color: var(--primary-500);
+        }
+
+        .meta-item span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        /* Course sidebar */
+        .course-detail-sidebar {
+            position: sticky;
+            top: calc(var(--header-height) + 2rem);
+        }
+
+        .course-video-preview {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .video-thumbnail {
+            height: 180px;
+            background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .play-btn {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-600);
+            cursor: pointer;
+            transition: transform var(--transition-fast);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .video-actions {
+            padding: 1.25rem;
+        }
+
+        .video-actions .btn {
+            width: 100%;
+            margin-bottom: 0.75rem;
+        }
+
+        .video-actions .btn:last-child {
+            margin-bottom: 0;
+        }
+
+        .course-includes {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+        }
+
+        .course-includes h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+        }
+
+        .includes-list {
+            list-style: none;
+        }
+
+        .includes-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .includes-list i {
+            color: var(--success-500);
+        }
+
+        /* Lessons list */
+        .lessons-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .lessons-header {
+            padding: 1.25rem 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .lessons-title {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .lessons-info {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .module {
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .module:last-child {
+            border-bottom: none;
+        }
+
+        .module-header {
+            padding: 1rem 1.5rem;
+            background: var(--bg-hover);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .module-header:hover {
+            background: var(--bg-active);
+        }
+
+        .module-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .module-title i {
+            color: var(--text-muted);
+            transition: transform var(--transition-fast);
+        }
+
+        .module.open .module-title i {
+            transform: rotate(90deg);
+        }
+
+        .module-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .module-lessons {
+            display: none;
+        }
+
+        .module.open .module-lessons {
+            display: block;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            padding-left: 2.5rem;
+            border-top: 1px solid var(--border-light);
+            cursor: pointer;
+            transition: background var(--transition-fast);
+        }
+
+        .lesson-item:hover {
+            background: var(--bg-hover);
+        }
+
+        .lesson-item.completed {
+            background: var(--success-50);
+        }
+
+        [data-theme="dark"] .lesson-item.completed {
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .lesson-status {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid var(--border-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .lesson-item.completed .lesson-status {
+            background: var(--success-500);
+            border-color: var(--success-500);
+            color: white;
+            font-size: 0.75rem;
+        }
+
+        .lesson-item.current .lesson-status {
+            border-color: var(--primary-500);
+            background: var(--primary-100);
+        }
+
+        .lesson-info {
+            flex: 1;
+        }
+
+        .lesson-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.2rem;
+        }
+
+        .lesson-meta {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .lesson-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* ========================================
+           QUIZ VIEW
+           ======================================== */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .quiz-header {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .quiz-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .quiz-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .quiz-progress {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .quiz-progress-bar {
+            flex: 1;
+            height: 8px;
+            background: var(--bg-input);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: var(--primary-500);
+            transition: width 0.3s ease;
+        }
+
+        .quiz-progress-text {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        .quiz-timer {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: var(--bg-hover);
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-md);
+        }
+
+        .quiz-timer i {
+            color: var(--warning-500);
+        }
+
+        /* Question card */
+        .question-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-600);
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        .question-code {
+            background: #1e293b;
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+        }
+
+        .question-code pre {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        .answers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .answer-option {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.25rem;
+            background: var(--bg-hover);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .answer-option:hover {
+            background: var(--bg-active);
+            border-color: var(--primary-300);
+        }
+
+        .answer-option.selected {
+            background: var(--primary-50);
+            border-color: var(--primary-500);
+        }
+
+        [data-theme="dark"] .answer-option.selected {
+            background: rgba(59, 130, 246, 0.15);
+        }
+
+        .answer-option.correct {
+            background: var(--success-50);
+            border-color: var(--success-500);
+        }
+
+        .answer-option.incorrect {
+            background: #fef2f2;
+            border-color: var(--danger-500);
+        }
+
+        [data-theme="dark"] .answer-option.correct {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        [data-theme="dark"] .answer-option.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+        }
+
+        .answer-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-medium);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+        }
+
+        .answer-option.selected .answer-letter {
+            background: var(--primary-500);
+            border-color: var(--primary-500);
+            color: white;
+        }
+
+        .answer-option.correct .answer-letter {
+            background: var(--success-500);
+            border-color: var(--success-500);
+            color: white;
+        }
+
+        .answer-option.incorrect .answer-letter {
+            background: var(--danger-500);
+            border-color: var(--danger-500);
+            color: white;
+        }
+
+        .answer-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        .answer-feedback {
+            margin-left: auto;
+            font-size: 1.25rem;
+        }
+
+        /* Quiz actions */
+        .quiz-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Quiz results */
+        .quiz-results {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .results-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .results-icon.success {
+            background: var(--success-100);
+            color: var(--success-600);
+        }
+
+        .results-icon.warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .results-icon.danger {
+            background: #fee2e2;
+            color: var(--danger-500);
+        }
+
+        .results-title {
+            font-family: var(--font-display);
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .results-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .results-score {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .score-item {
+            text-align: center;
+        }
+
+        .score-value {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .results-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        /* ========================================
+           CERTIFICATES / ACHIEVEMENTS
+           ======================================== */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .achievement-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all var(--transition-fast);
+        }
+
+        .achievement-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .achievement-card.locked {
+            opacity: 0.6;
+        }
+
+        .achievement-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            background: linear-gradient(135deg, var(--primary-100), var(--primary-200));
+        }
+
+        .achievement-card.gold .achievement-icon {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+        }
+
+        .achievement-card.locked .achievement-icon {
+            background: var(--bg-input);
+            filter: grayscale(1);
+        }
+
+        .achievement-name {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* ========================================
+           RESPONSIVE
+           ======================================== */
+        @media (max-width: 1200px) {
+            .course-detail-header {
+                grid-template-columns: 1fr;
+            }
+
+            .course-detail-sidebar {
+                position: static;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .search-box {
+                min-width: auto;
+                flex: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-body {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quiz-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .quiz-actions .btn {
+                width: 100%;
+            }
+
+            .results-score {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            :root {
+                --header-height: 60px;
+            }
+
+            .main-header {
+                padding: 0 1rem;
+            }
+
+            .header-right {
+                gap: 0.25rem;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .stat-card {
+                padding: 1rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+
+            .question-card {
+                padding: 1.25rem;
+            }
+
+            .answer-option {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-text {
+                display: none;
+            }
+        }
+
+        /* ========================================
+           MOBILE OVERLAY
+           ======================================== */
+        .mobile-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-slow);
+        }
+
+        .mobile-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ========================================
+           ANIMATIONS
+           ======================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease forwards;
+        }
+
+        /* Loading skeleton */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-hover) 25%, var(--bg-input) 50%, var(--bg-hover) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-md);
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body data-theme="light">
+
+    <!-- ==================== LAYOUT PRINCIPAL ==================== -->
+    <div class="app-layout">
+
+        <!-- Mobile overlay -->
+        <div class="mobile-overlay" id="mobileOverlay" onclick="toggleSidebar()"></div>
+
+        <!-- ========== SIDEBAR ========== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo" onclick="showView('dashboard')">
+                    <div class="logo-icon">📚</div>
+                    <span class="logo-text">SkillForge</span>
+                    <span class="logo-badge">PRO</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-section">
+                    <div class="nav-section-title">Menu Principal</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a class="nav-link active" onclick="showView('dashboard')" data-view="dashboard">
+                                <i class="bi bi-grid-1x2"></i>
+                                <span>Tableau de bord</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('courses')" data-view="courses">
+                                <i class="bi bi-collection-play"></i>
+                                <span>Mes cours</span>
+                                <span class="nav-badge">12</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('catalog')" data-view="catalog">
+                                <i class="bi bi-compass"></i>
+                                <span>Catalogue</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('quiz-list')" data-view="quiz-list">
+                                <i class="bi bi-patch-question"></i>
+                                <span>Quiz</span>
+                                <span class="nav-badge">3</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Progression</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('achievements')" data-view="achievements">
+                                <i class="bi bi-trophy"></i>
+                                <span>Certifications</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('stats')" data-view="stats">
+                                <i class="bi bi-graph-up"></i>
+                                <span>Statistiques</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" onclick="showView('calendar')" data-view="calendar">
+                                <i class="bi bi-calendar3"></i>
+                                <span>Calendrier</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-section-title">Support</div>
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a class="nav-link">
+                                <i class="bi bi-chat-dots"></i>
+                                <span>Forum</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link">
+                                <i class="bi bi-question-circle"></i>
+                                <span>Aide</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <div class="sidebar-progress">
+                <div class="progress-header">
+                    <span class="progress-label">Progression globale</span>
+                    <span class="progress-value" id="globalProgress">68%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" style="width: 68%;"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-card" onclick="toggleTheme()">
+                    <div class="user-avatar">JC</div>
+                    <div class="user-info">
+                        <div class="user-name">Jean-Claude</div>
+                        <div class="user-level">
+                            <i class="bi bi-star-fill"></i>
+                            Niveau 15 • 2,450 XP
+                        </div>
+                    </div>
+                    <i class="bi bi-gear"></i>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ========== MAIN CONTENT ========== -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <i class="bi bi-list"></i>
+                    </button>
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" placeholder="Rechercher un cours, un quiz...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="header-btn" onclick="toggleTheme()" title="Changer le thème">
+                        <i class="bi bi-moon" id="themeIcon"></i>
+                    </button>
+                    <button class="header-btn" title="Notifications">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge"></span>
+                    </button>
+                    <button class="header-btn" title="Messages">
+                        <i class="bi bi-chat-square-text"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main body -->
+            <div class="main-body">
+
+                <!-- ========== DASHBOARD VIEW ========== -->
+                <div class="view-container active" id="view-dashboard">
+                    <div class="dashboard-header">
+                        <p class="welcome-text">Bienvenue, Jean-Claude 👋</p>
+                        <h1 class="dashboard-title">Votre tableau de bord</h1>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">
+                                    <i class="bi bi-collection-play"></i>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="bi bi-arrow-up"></i> +2
+                                </div>
+                            </div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">Cours en cours</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">
+                                    <i class="bi bi-check-circle"></i>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="bi bi-arrow-up"></i> +5
+                                </div>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Cours terminés</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon orange">
+                                    <i class="bi bi-clock-history"></i>
+                                </div>
+                            </div>
+                            <div class="stat-value">47h</div>
+                            <div class="stat-label">Temps d'apprentissage</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon purple">
+                                    <i class="bi bi-award"></i>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="bi bi-arrow-up"></i> +1
+                                </div>
+                            </div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Certifications</div>
+                        </div>
+                    </div>
+
+                    <!-- Continue learning -->
+                    <div class="section-header">
+                        <h2 class="section-title">Continuer l'apprentissage</h2>
+                        <a class="section-link" onclick="showView('courses')">
+                            Voir tout <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="courses-grid" id="coursesGrid">
+                        <!-- Généré par JS -->
+                    </div>
+
+                    <!-- Quiz disponibles -->
+                    <div class="section-header">
+                        <h2 class="section-title">Quiz disponibles</h2>
+                        <a class="section-link" onclick="showView('quiz-list')">
+                            Voir tout <i class="bi bi-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <div class="courses-grid" id="quizGrid">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+
+                <!-- ========== COURSE DETAIL VIEW ========== -->
+                <div class="view-container" id="view-course-detail">
+                    <div class="course-detail-header">
+                        <div class="course-detail-info">
+                            <button class="back-btn" onclick="showView('dashboard')">
+                                <i class="bi bi-arrow-left"></i> Retour
+                            </button>
+                            <span class="course-detail-category" id="detailCategory">Développement Web</span>
+                            <h1 class="course-detail-title" id="detailTitle">Maîtriser JavaScript ES6+</h1>
+                            <p class="course-detail-desc" id="detailDesc">
+                                Apprenez les fonctionnalités modernes de JavaScript : arrow functions, destructuring, 
+                                modules, async/await et bien plus. Ce cours vous permettra de maîtriser les concepts 
+                                avancés pour devenir un développeur JavaScript professionnel.
+                            </p>
+                            <div class="course-meta">
+                                <div class="meta-item">
+                                    <i class="bi bi-person"></i>
+                                    <span id="detailInstructor">Jean-Claude Martin</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="bi bi-clock"></i>
+                                    <span id="detailDuration">12h 30min</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="bi bi-collection-play"></i>
+                                    <span id="detailLessons">45 leçons</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="bi bi-bar-chart"></i>
+                                    <span id="detailLevel">Intermédiaire</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="course-detail-sidebar">
+                            <div class="course-video-preview">
+                                <div class="video-thumbnail">
+                                    <div class="play-btn" onclick="alert('Lecture vidéo')">
+                                        <i class="bi bi-play-fill"></i>
+                                    </div>
+                                </div>
+                                <div class="video-actions">
+                                    <button class="btn btn-primary btn-lg" onclick="startLesson()">
+                                        <i class="bi bi-play-fill"></i> Continuer le cours
+                                    </button>
+                                    <button class="btn btn-outline">
+                                        <i class="bi bi-bookmark"></i> Ajouter aux favoris
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="course-includes">
+                                <h4>Ce cours inclut :</h4>
+                                <ul class="includes-list">
+                                    <li><i class="bi bi-check"></i> 12h30 de vidéo à la demande</li>
+                                    <li><i class="bi bi-check"></i> 45 leçons interactives</li>
+                                    <li><i class="bi bi-check"></i> 15 exercices pratiques</li>
+                                    <li><i class="bi bi-check"></i> 3 quiz d'évaluation</li>
+                                    <li><i class="bi bi-check"></i> Certificat de réussite</li>
+                                    <li><i class="bi bi-check"></i> Accès illimité</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lessons -->
+                    <div class="lessons-section">
+                        <div class="lessons-header">
+                            <h3 class="lessons-title">Contenu du cours</h3>
+                            <span class="lessons-info">5 modules • 45 leçons • 12h 30min</span>
+                        </div>
+
+                        <div class="modules-list" id="modulesList">
+                            <!-- Généré par JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== QUIZ VIEW ========== -->
+                <div class="view-container" id="view-quiz">
+                    <div class="quiz-container">
+                        <div class="quiz-header">
+                            <button class="back-btn" onclick="showView('dashboard')">
+                                <i class="bi bi-arrow-left"></i> Retour
+                            </button>
+                            <h1 class="quiz-title" id="quizTitle">Quiz JavaScript ES6+</h1>
+                            <p class="quiz-subtitle" id="quizSubtitle">Testez vos connaissances sur les nouvelles fonctionnalités de JavaScript</p>
+                            <div class="quiz-progress">
+                                <div class="quiz-progress-bar">
+                                    <div class="quiz-progress-fill" id="quizProgressBar" style="width: 0%;"></div>
+                                </div>
+                                <span class="quiz-progress-text" id="quizProgressText">Question 1/10</span>
+                                <div class="quiz-timer">
+                                    <i class="bi bi-clock"></i>
+                                    <span id="quizTimer">10:00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="question-card" id="questionCard">
+                            <!-- Généré par JS -->
+                        </div>
+
+                        <div class="quiz-actions">
+                            <button class="btn btn-outline" id="prevQuestionBtn" onclick="prevQuestion()" disabled>
+                                <i class="bi bi-arrow-left"></i> Précédent
+                            </button>
+                            <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">
+                                Suivant <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- Results -->
+                        <div class="quiz-results" id="quizResults" style="display: none;">
+                            <div class="results-icon success" id="resultsIcon">
+                                🎉
+                            </div>
+                            <h2 class="results-title" id="resultsTitle">Félicitations !</h2>
+                            <p class="results-subtitle" id="resultsSubtitle">Vous avez terminé le quiz avec succès</p>
+                            <div class="results-score">
+                                <div class="score-item">
+                                    <div class="score-value" id="scoreValue">8/10</div>
+                                    <div class="score-label">Score</div>
+                                </div>
+                                <div class="score-item">
+                                    <div class="score-value" id="scorePercent">80%</div>
+                                    <div class="score-label">Réussite</div>
+                                </div>
+                                <div class="score-item">
+                                    <div class="score-value" id="scoreTime">5:32</div>
+                                    <div class="score-label">Temps</div>
+                                </div>
+                            </div>
+                            <div class="results-actions">
+                                <button class="btn btn-outline" onclick="restartQuiz()">
+                                    <i class="bi bi-arrow-repeat"></i> Recommencer
+                                </button>
+                                <button class="btn btn-primary" onclick="showView('dashboard')">
+                                    <i class="bi bi-house"></i> Tableau de bord
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========== ACHIEVEMENTS VIEW ========== -->
+                <div class="view-container" id="view-achievements">
+                    <div class="dashboard-header">
+                        <p class="welcome-text">Vos récompenses</p>
+                        <h1 class="dashboard-title">Certifications & Badges</h1>
+                    </div>
+
+                    <div class="section-header">
+                        <h2 class="section-title">Certifications obtenues</h2>
+                    </div>
+
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Généré par JS -->
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==========================================
+        // DONNÉES
+        // ==========================================
+        const coursesData = [
+            {
+                id: 1,
+                title: "Maîtriser JavaScript ES6+",
+                category: "JavaScript",
+                instructor: "Jean-Claude Martin",
+                duration: "12h 30min",
+                lessons: 45,
+                level: "Intermédiaire",
+                progress: 65,
+                thumbnail: "🟨",
+                color: "#f7df1e",
+                students: 1240,
+                rating: 4.8
+            },
+            {
+                id: 2,
+                title: "PHP & MySQL : Le Guide Complet",
+                category: "PHP",
+                instructor: "Marie Dupont",
+                duration: "18h 45min",
+                lessons: 62,
+                level: "Débutant",
+                progress: 32,
+                thumbnail: "🐘",
+                color: "#777bb4",
+                students: 890,
+                rating: 4.6
+            },
+            {
+                id: 3,
+                title: "HTML5 & CSS3 Moderne",
+                category: "HTML/CSS",
+                instructor: "Pierre Durand",
+                duration: "8h 20min",
+                lessons: 35,
+                level: "Débutant",
+                progress: 100,
+                thumbnail: "🌐",
+                color: "#e34f26",
+                students: 2100,
+                rating: 4.9
+            },
+            {
+                id: 4,
+                title: "Bootstrap 5 : De A à Z",
+                category: "CSS",
+                instructor: "Sophie Bernard",
+                duration: "6h 15min",
+                lessons: 28,
+                level: "Débutant",
+                progress: 45,
+                thumbnail: "🅱️",
+                color: "#7952b3",
+                students: 756,
+                rating: 4.7
+            },
+            {
+                id: 5,
+                title: "Git & GitHub pour Débutants",
+                category: "DevOps",
+                instructor: "Thomas Lefebvre",
+                duration: "4h 30min",
+                lessons: 20,
+                level: "Débutant",
+                progress: 80,
+                thumbnail: "🔀",
+                color: "#f05032",
+                students: 1580,
+                rating: 4.8
+            },
+            {
+                id: 6,
+                title: "Python pour Data Science",
+                category: "Python",
+                instructor: "Émilie Rousseau",
+                duration: "22h 10min",
+                lessons: 75,
+                level: "Avancé",
+                progress: 15,
+                thumbnail: "🐍",
+                color: "#3776ab",
+                students: 980,
+                rating: 4.7
+            }
+        ];
+
+        const quizData = [
+            {
+                id: 1,
+                title: "Quiz JavaScript ES6+",
+                course: "Maîtriser JavaScript ES6+",
+                questions: 10,
+                duration: "10 min",
+                difficulty: "Intermédiaire",
+                icon: "🟨"
+            },
+            {
+                id: 2,
+                title: "Quiz HTML5 Sémantique",
+                course: "HTML5 & CSS3 Moderne",
+                questions: 15,
+                duration: "15 min",
+                difficulty: "Débutant",
+                icon: "🌐"
+            },
+            {
+                id: 3,
+                title: "Quiz PHP PDO",
+                course: "PHP & MySQL : Le Guide Complet",
+                questions: 12,
+                duration: "12 min",
+                difficulty: "Intermédiaire",
+                icon: "🐘"
+            }
+        ];
+
+        const questions = [
+            {
+                question: "Quelle est la syntaxe correcte pour déclarer une arrow function ?",
+                code: null,
+                answers: [
+                    { text: "function => () { }", correct: false },
+                    { text: "const fn = () => { }", correct: true },
+                    { text: "=> function() { }", correct: false },
+                    { text: "arrow fn = () { }", correct: false }
+                ]
+            },
+            {
+                question: "Quel mot-clé permet de déclarer une constante en JavaScript ?",
+                code: null,
+                answers: [
+                    { text: "var", correct: false },
+                    { text: "let", correct: false },
+                    { text: "const", correct: true },
+                    { text: "constant", correct: false }
+                ]
+            },
+            {
+                question: "Que retourne le code suivant ?",
+                code: "const arr = [1, 2, 3];\nconst [a, ...rest] = arr;\nconsole.log(rest);",
+                answers: [
+                    { text: "[1, 2, 3]", correct: false },
+                    { text: "[2, 3]", correct: true },
+                    { text: "[1]", correct: false },
+                    { text: "undefined", correct: false }
+                ]
+            },
+            {
+                question: "Quelle méthode permet de créer une Promise résolue immédiatement ?",
+                code: null,
+                answers: [
+                    { text: "Promise.resolve()", correct: true },
+                    { text: "Promise.create()", correct: false },
+                    { text: "new Promise.resolved()", correct: false },
+                    { text: "Promise.done()", correct: false }
+                ]
+            },
+            {
+                question: "Comment importer un module nommé en ES6 ?",
+                code: "// fichier utils.js\nexport const helper = () => {};",
+                answers: [
+                    { text: "import helper from 'utils'", correct: false },
+                    { text: "import { helper } from 'utils'", correct: true },
+                    { text: "require('utils').helper", correct: false },
+                    { text: "import * helper from 'utils'", correct: false }
+                ]
+            },
+            {
+                question: "Quelle est la sortie de ce code ?",
+                code: "const obj = { a: 1, b: 2 };\nconst { a, b, c = 3 } = obj;\nconsole.log(c);",
+                answers: [
+                    { text: "undefined", correct: false },
+                    { text: "null", correct: false },
+                    { text: "3", correct: true },
+                    { text: "Error", correct: false }
+                ]
+            },
+            {
+                question: "Quelle méthode de tableau ne modifie PAS le tableau original ?",
+                code: null,
+                answers: [
+                    { text: "push()", correct: false },
+                    { text: "splice()", correct: false },
+                    { text: "map()", correct: true },
+                    { text: "sort()", correct: false }
+                ]
+            },
+            {
+                question: "Que fait l'opérateur spread (...) dans ce contexte ?",
+                code: "const arr1 = [1, 2];\nconst arr2 = [...arr1, 3, 4];",
+                answers: [
+                    { text: "Crée une référence vers arr1", correct: false },
+                    { text: "Copie les éléments de arr1 dans arr2", correct: true },
+                    { text: "Génère une erreur", correct: false },
+                    { text: "Supprime les éléments de arr1", correct: false }
+                ]
+            },
+            {
+                question: "Comment déclarer une classe en ES6 ?",
+                code: null,
+                answers: [
+                    { text: "function MyClass() {}", correct: false },
+                    { text: "class MyClass {}", correct: true },
+                    { text: "const MyClass = class {}", correct: false },
+                    { text: "Les deux dernières réponses", correct: false }
+                ]
+            },
+            {
+                question: "Quel est le résultat de cette expression ?",
+                code: "`Hello ${2 + 3} world`",
+                answers: [
+                    { text: "Hello ${2 + 3} world", correct: false },
+                    { text: "Hello 5 world", correct: true },
+                    { text: "Hello 2 + 3 world", correct: false },
+                    { text: "Error", correct: false }
+                ]
+            }
+        ];
+
+        const modulesData = [
+            {
+                title: "Introduction à ES6+",
+                lessons: [
+                    { name: "Bienvenue dans le cours", duration: "5 min", type: "video", completed: true },
+                    { name: "Historique de JavaScript", duration: "12 min", type: "video", completed: true },
+                    { name: "Configurer son environnement", duration: "8 min", type: "video", completed: true },
+                    { name: "Quiz: Introduction", duration: "5 min", type: "quiz", completed: true }
+                ]
+            },
+            {
+                title: "Variables et Portée",
+                lessons: [
+                    { name: "let vs const vs var", duration: "15 min", type: "video", completed: true },
+                    { name: "La portée des variables", duration: "12 min", type: "video", completed: true },
+                    { name: "Exercice pratique", duration: "20 min", type: "exercise", completed: false, current: true },
+                    { name: "Quiz: Variables", duration: "5 min", type: "quiz", completed: false }
+                ]
+            },
+            {
+                title: "Arrow Functions",
+                lessons: [
+                    { name: "Syntaxe des arrow functions", duration: "10 min", type: "video", completed: false },
+                    { name: "Le contexte this", duration: "18 min", type: "video", completed: false },
+                    { name: "Cas d'utilisation", duration: "14 min", type: "video", completed: false },
+                    { name: "Exercice pratique", duration: "25 min", type: "exercise", completed: false }
+                ]
+            },
+            {
+                title: "Destructuring & Spread",
+                lessons: [
+                    { name: "Destructuring d'objets", duration: "12 min", type: "video", completed: false },
+                    { name: "Destructuring de tableaux", duration: "10 min", type: "video", completed: false },
+                    { name: "L'opérateur spread", duration: "15 min", type: "video", completed: false },
+                    { name: "L'opérateur rest", duration: "8 min", type: "video", completed: false }
+                ]
+            },
+            {
+                title: "Promesses & Async/Await",
+                lessons: [
+                    { name: "Introduction aux Promesses", duration: "20 min", type: "video", completed: false },
+                    { name: "Chaînage de promesses", duration: "15 min", type: "video", completed: false },
+                    { name: "Async/Await", duration: "18 min", type: "video", completed: false },
+                    { name: "Gestion des erreurs", duration: "12 min", type: "video", completed: false },
+                    { name: "Projet final", duration: "45 min", type: "exercise", completed: false }
+                ]
+            }
+        ];
+
+        const achievementsData = [
+            { name: "Premier cours terminé", desc: "Terminez votre premier cours", icon: "🎓", unlocked: true },
+            { name: "Série de 7 jours", desc: "Apprenez 7 jours consécutifs", icon: "🔥", unlocked: true },
+            { name: "Quiz Master", desc: "Obtenez 100% à un quiz", icon: "🏆", unlocked: true, gold: true },
+            { name: "Expert JavaScript", desc: "Terminez tous les cours JS", icon: "⭐", unlocked: false },
+            { name: "Full Stack Hero", desc: "Maîtrisez front & back-end", icon: "🦸", unlocked: false },
+            { name: "Mentor", desc: "Aidez 10 autres apprenants", icon: "🤝", unlocked: true },
+            { name: "Perfectionniste", desc: "Terminez 5 cours à 100%", icon: "💎", unlocked: false },
+            { name: "Speed Learner", desc: "Terminez un cours en 1 jour", icon: "⚡", unlocked: true }
+        ];
+
+        // ==========================================
+        // VARIABLES GLOBALES
+        // ==========================================
+        let currentQuestionIndex = 0;
+        let userAnswers = [];
+        let quizStartTime = null;
+        let quizTimerInterval = null;
+
+        // ==========================================
+        // INITIALISATION
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCourses();
+            renderQuizList();
+            renderModules();
+            renderAchievements();
+            loadTheme();
+        });
+
+        // ==========================================
+        // RENDU DES COMPOSANTS
+        // ==========================================
+        function renderCourses() {
+            const grid = document.getElementById('coursesGrid');
+            const inProgress = coursesData.filter(c => c.progress > 0 && c.progress < 100).slice(0, 3);
+            
+            grid.innerHTML = inProgress.map(course => `
+                <div class="course-card" onclick="openCourse(${course.id})">
+                    <div class="course-thumbnail" style="background: linear-gradient(135deg, ${course.color}88, ${course.color});">
+                        <div class="course-thumbnail-overlay"></div>
+                        <span class="course-category">${course.category}</span>
+                        <span class="course-duration"><i class="bi bi-clock"></i> ${course.duration}</span>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem;">
+                            ${course.thumbnail}
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <h3 class="course-title">${course.title}</h3>
+                        <div class="course-instructor">
+                            <div class="instructor-avatar">${course.instructor.split(' ').map(n => n[0]).join('')}</div>
+                            <span>${course.instructor}</span>
+                        </div>
+                        <div class="course-progress">
+                            <div class="course-progress-header">
+                                <span class="course-progress-label">Progression</span>
+                                <span class="course-progress-value">${course.progress}%</span>
+                            </div>
+                            <div class="course-progress-bar">
+                                <div class="course-progress-fill" style="width: ${course.progress}%;"></div>
+                            </div>
+                        </div>
+                        <div class="course-footer">
+                            <div class="course-stats">
+                                <span class="course-stat"><i class="bi bi-people"></i> ${course.students}</span>
+                                <span class="course-stat"><i class="bi bi-star-fill" style="color: #f59e0b;"></i> ${course.rating}</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Continuer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderQuizList() {
+            const grid = document.getElementById('quizGrid');
+            
+            grid.innerHTML = quizData.map(quiz => `
+                <div class="course-card" onclick="startQuiz(${quiz.id})">
+                    <div class="course-thumbnail" style="background: linear-gradient(135deg, var(--primary-500), var(--primary-700));">
+                        <div class="course-thumbnail-overlay"></div>
+                        <span class="course-category">Quiz</span>
+                        <span class="course-duration"><i class="bi bi-clock"></i> ${quiz.duration}</span>
+                        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem;">
+                            ${quiz.icon}
+                        </div>
+                    </div>
+                    <div class="course-body">
+                        <h3 class="course-title">${quiz.title}</h3>
+                        <div class="course-instructor">
+                            <i class="bi bi-collection" style="color: var(--text-muted);"></i>
+                            <span>${quiz.course}</span>
+                        </div>
+                        <div class="course-footer" style="margin-top: 1rem;">
+                            <div class="course-stats">
+                                <span class="course-stat"><i class="bi bi-question-circle"></i> ${quiz.questions} questions</span>
+                                <span class="course-stat"><i class="bi bi-bar-chart"></i> ${quiz.difficulty}</span>
+                            </div>
+                            <button class="btn btn-sm btn-primary">Démarrer</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderModules() {
+            const container = document.getElementById('modulesList');
+            
+            container.innerHTML = modulesData.map((module, moduleIndex) => `
+                <div class="module ${moduleIndex === 1 ? 'open' : ''}" data-module="${moduleIndex}">
+                    <div class="module-header" onclick="toggleModule(${moduleIndex})">
+                        <div class="module-title">
+                            <i class="bi bi-chevron-right"></i>
+                            <span>Module ${moduleIndex + 1}: ${module.title}</span>
+                        </div>
+                        <span class="module-meta">${module.lessons.length} leçons</span>
+                    </div>
+                    <div class="module-lessons">
+                        ${module.lessons.map((lesson, lessonIndex) => `
+                            <div class="lesson-item ${lesson.completed ? 'completed' : ''} ${lesson.current ? 'current' : ''}" 
+                                 onclick="openLesson(${moduleIndex}, ${lessonIndex})">
+                                <div class="lesson-status">
+                                    ${lesson.completed ? '<i class="bi bi-check"></i>' : ''}
+                                </div>
+                                <div class="lesson-info">
+                                    <div class="lesson-name">${lesson.name}</div>
+                                    <div class="lesson-meta">
+                                        <span class="lesson-duration">
+                                            <i class="bi bi-${lesson.type === 'video' ? 'play-circle' : lesson.type === 'quiz' ? 'patch-question' : 'code-slash'}"></i>
+                                            ${lesson.duration}
+                                        </span>
+                                        <span>${lesson.type === 'video' ? 'Vidéo' : lesson.type === 'quiz' ? 'Quiz' : 'Exercice'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAchievements() {
+            const grid = document.getElementById('achievementsGrid');
+            
+            grid.innerHTML = achievementsData.map(achievement => `
+                <div class="achievement-card ${achievement.unlocked ? '' : 'locked'} ${achievement.gold ? 'gold' : ''}">
+                    <div class="achievement-icon">${achievement.unlocked ? achievement.icon : '🔒'}</div>
+                    <div class="achievement-name">${achievement.name}</div>
+                    <div class="achievement-desc">${achievement.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // NAVIGATION
+        // ==========================================
+        function showView(viewName) {
+            // Masquer toutes les vues
+            document.querySelectorAll('.view-container').forEach(v => v.classList.remove('active'));
+            
+            // Afficher la vue demandée
+            const view = document.getElementById(`view-${viewName}`);
+            if (view) {
+                view.classList.add('active');
+            } else {
+                document.getElementById('view-dashboard').classList.add('active');
+            }
+
+            // Mettre à jour la navigation
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.view === viewName) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Fermer la sidebar mobile
+            closeSidebar();
+        }
+
+        function openCourse(courseId) {
+            const course = coursesData.find(c => c.id === courseId);
+            if (!course) return;
+
+            document.getElementById('detailCategory').textContent = course.category;
+            document.getElementById('detailTitle').textContent = course.title;
+            document.getElementById('detailInstructor').textContent = course.instructor;
+            document.getElementById('detailDuration').textContent = course.duration;
+            document.getElementById('detailLessons').textContent = `${course.lessons} leçons`;
+            document.getElementById('detailLevel').textContent = course.level;
+
+            showView('course-detail');
+        }
+
+        function toggleModule(index) {
+            const module = document.querySelector(`.module[data-module="${index}"]`);
+            module.classList.toggle('open');
+        }
+
+        function openLesson(moduleIndex, lessonIndex) {
+            const lesson = modulesData[moduleIndex].lessons[lessonIndex];
+            alert(`Ouverture de la leçon: ${lesson.name}`);
+        }
+
+        function startLesson() {
+            alert('Démarrage de la leçon en cours...');
+        }
+
+        // ==========================================
+        // QUIZ
+        // ==========================================
+        function startQuiz(quizId) {
+            currentQuestionIndex = 0;
+            userAnswers = new Array(questions.length).fill(null);
+            
+            // Démarrer le timer
+            quizStartTime = Date.now();
+            startQuizTimer(10 * 60); // 10 minutes
+            
+            // Afficher la vue quiz
+            showView('quiz');
+            
+            // Afficher la première question
+            renderQuestion();
+            
+            // Masquer les résultats
+            document.getElementById('quizResults').style.display = 'none';
+            document.getElementById('questionCard').style.display = 'block';
+            document.querySelector('.quiz-actions').style.display = 'flex';
+        }
+
+        function renderQuestion() {
+            const question = questions[currentQuestionIndex];
+            const card = document.getElementById('questionCard');
+            
+            const codeBlock = question.code ? `
+                <div class="question-code">
+                    <pre>${escapeHtml(question.code)}</pre>
+                </div>
+            ` : '';
+
+            card.innerHTML = `
+                <div class="question-number">Question ${currentQuestionIndex + 1} sur ${questions.length}</div>
+                <div class="question-text">${question.question}</div>
+                ${codeBlock}
+                <div class="answers-list">
+                    ${question.answers.map((answer, index) => `
+                        <div class="answer-option ${userAnswers[currentQuestionIndex] === index ? 'selected' : ''}" 
+                             onclick="selectAnswer(${index})">
+                            <div class="answer-letter">${String.fromCharCode(65 + index)}</div>
+                            <div class="answer-text">${answer.text}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Mettre à jour la progression
+            const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
+            document.getElementById('quizProgressBar').style.width = `${progress}%`;
+            document.getElementById('quizProgressText').textContent = `Question ${currentQuestionIndex + 1}/${questions.length}`;
+
+            // Mettre à jour les boutons
+            document.getElementById('prevQuestionBtn').disabled = currentQuestionIndex === 0;
+            
+            const nextBtn = document.getElementById('nextQuestionBtn');
+            if (currentQuestionIndex === questions.length - 1) {
+                nextBtn.innerHTML = 'Terminer <i class="bi bi-check-lg"></i>';
+            } else {
+                nextBtn.innerHTML = 'Suivant <i class="bi bi-arrow-right"></i>';
+            }
+        }
+
+        function selectAnswer(answerIndex) {
+            userAnswers[currentQuestionIndex] = answerIndex;
+            
+            // Mettre à jour l'affichage
+            document.querySelectorAll('.answer-option').forEach((opt, idx) => {
+                opt.classList.toggle('selected', idx === answerIndex);
+            });
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < questions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function finishQuiz() {
+            // Arrêter le timer
+            clearInterval(quizTimerInterval);
+            
+            // Calculer le score
+            let correctCount = 0;
+            questions.forEach((q, idx) => {
+                if (userAnswers[idx] !== null && q.answers[userAnswers[idx]].correct) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / questions.length) * 100);
+            const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
+            const minutes = Math.floor(elapsed / 60);
+            const seconds = elapsed % 60;
+
+            // Afficher les résultats
+            document.getElementById('questionCard').style.display = 'none';
+            document.querySelector('.quiz-actions').style.display = 'none';
+            
+            const resultsDiv = document.getElementById('quizResults');
+            resultsDiv.style.display = 'block';
+
+            document.getElementById('scoreValue').textContent = `${correctCount}/${questions.length}`;
+            document.getElementById('scorePercent').textContent = `${percentage}%`;
+            document.getElementById('scoreTime').textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            // Icône selon le score
+            const icon = document.getElementById('resultsIcon');
+            const title = document.getElementById('resultsTitle');
+            const subtitle = document.getElementById('resultsSubtitle');
+
+            if (percentage >= 80) {
+                icon.className = 'results-icon success';
+                icon.textContent = '🎉';
+                title.textContent = 'Félicitations !';
+                subtitle.textContent = 'Excellent travail, vous maîtrisez ce sujet !';
+            } else if (percentage >= 50) {
+                icon.className = 'results-icon warning';
+                icon.textContent = '👍';
+                title.textContent = 'Bien joué !';
+                subtitle.textContent = 'Continuez à pratiquer pour améliorer votre score.';
+            } else {
+                icon.className = 'results-icon danger';
+                icon.textContent = '📚';
+                title.textContent = 'Continuez à apprendre';
+                subtitle.textContent = 'Revoyez le cours et réessayez le quiz.';
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz(1);
+        }
+
+        function startQuizTimer(seconds) {
+            let remaining = seconds;
+            
+            const updateDisplay = () => {
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                document.getElementById('quizTimer').textContent = 
+                    `${mins}:${secs.toString().padStart(2, '0')}`;
+            };
+
+            updateDisplay();
+            
+            quizTimerInterval = setInterval(() => {
+                remaining--;
+                updateDisplay();
+                
+                if (remaining <= 0) {
+                    clearInterval(quizTimerInterval);
+                    finishQuiz();
+                }
+            }, 1000);
+        }
+
+        // ==========================================
+        // UI HELPERS
+        // ==========================================
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('mobileOverlay').classList.toggle('active');
+        }
+
+        function closeSidebar() {
+            document.getElementById('sidebar').classList.remove('active');
+            document.getElementById('mobileOverlay').classList.remove('active');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isDark = body.dataset.theme === 'dark';
+            body.dataset.theme = isDark ? 'light' : 'dark';
+            
+            const icon = document.getElementById('themeIcon');
+            icon.className = isDark ? 'bi bi-moon' : 'bi bi-sun';
+            
+            localStorage.setItem('skillforge_theme', body.dataset.theme);
+        }
+
+        function loadTheme() {
+            try {
+                const savedTheme = localStorage.getItem('skillforge_theme');
+                if (savedTheme) {
+                    document.body.dataset.theme = savedTheme;
+                    const icon = document.getElementById('themeIcon');
+                    if (icon) {
+                        icon.className = savedTheme === 'dark' ? 'bi bi-sun' : 'bi bi-moon';
+                    }
+                }
+            } catch (e) {
+                console.log('Theme load error');
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+    </script>
+
+</body>
+</html>
